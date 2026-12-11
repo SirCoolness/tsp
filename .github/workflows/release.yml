@@ -30,6 +30,8 @@ jobs:
           docker system prune -af >/dev/null
           df -h / | tail -1
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the Zed build fetches its grammars at a pinned earlier commit of this repo
       - uses: docker/setup-buildx-action@v3
       - name: Cache the cross compiler image
         uses: docker/build-push-action@v6
