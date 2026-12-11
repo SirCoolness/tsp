@@ -1,0 +1,169 @@
+==================
+enums
+==================
+enum Step: int {
+    Applied = 1
+    Verified = 2
+    alias Submitted = Applied
+}
+@json(tag = "type")
+enum Palette {
+    RGB(red: str, green: str)
+    Mono(shade: str)
+    Auto
+}
+type Upgrade = GameEvent.Ranked.Data;
+let apply: {[k in GameEvent]: (s: GameState, d: k.Data) => GameState} = {
+    Ranked: (s, d) => s with { rankedOn = d.on },
+};
+let state = events |> fold(GameState(), apply);
+enum Event {
+    enum Gallery { AlbumAdded(album: AlbumId), UploadFailed(reason: str) }
+}
+let e: Event = .Gallery.AlbumAdded(album);
+let s: Step = .Verified;
+---
+
+(source_file
+  (declaration
+    (enum_declaration
+      (identifier)
+      (type_expression
+        (identifier))
+      (enum_member
+        (identifier)
+        (number))
+      (enum_member
+        (identifier)
+        (number))
+      (enum_member
+        (identifier)
+        (identifier))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (binary
+          (identifier)
+          (string))))
+    (enum_declaration
+      (identifier)
+      (method
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (type_expression
+              (identifier)))
+          (parameter
+            (identifier)
+            (type_expression
+              (identifier)))))
+      (method
+        (identifier)
+        (parameters
+          (parameter
+            (identifier)
+            (type_expression
+              (identifier)))))
+      (enum_member
+        (identifier))))
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (type_expression
+            (identifier))
+          (identifier))
+        (identifier))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier)
+      (type_expression
+        (identifier))
+      (type_expression
+        (type_expression
+          (parameter
+            (identifier)
+            (type_expression
+              (identifier)))
+          (parameter
+            (identifier)
+            (type_expression
+              (type_expression
+                (identifier))
+              (identifier))))
+        (type_expression
+          (identifier))))
+    (object
+      (pair
+        (identifier)
+        (lambda
+          (tuple
+            (identifier)
+            (identifier))
+          (with_expression
+            (identifier)
+            (object
+              (binary
+                (identifier)
+                (member
+                  (identifier)
+                  (identifier)))))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (binary
+      (identifier)
+      (call
+        (identifier)
+        (arguments
+          (call
+            (identifier)
+            (arguments))
+          (identifier)))))
+  (declaration
+    (enum_declaration
+      (identifier)
+      (enum_declaration
+        (identifier)
+        (enum_member
+          (identifier)
+          (parameters
+            (parameter
+              (identifier)
+              (type_expression
+                (identifier)))))
+        (method
+          (identifier)
+          (parameters
+            (parameter
+              (identifier)
+              (type_expression
+                (identifier))))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (call
+      (member
+        (shorthand
+          (identifier))
+        (identifier))
+      (arguments
+        (identifier))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (shorthand
+      (identifier))))

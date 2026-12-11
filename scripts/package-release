@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Runs inside the release container.
+set -euo pipefail
+stage=$(mktemp -d)
+license=()
+if [[ -f LICENSE ]]; then
+    cp LICENSE "$stage/"
+    license=(LICENSE)
+fi
+if [[ -f scripts/build-skills ]]; then
+    scripts/build-skills "$VERSION" /out
+else
+    mkdir "$stage/skill"
+    cp -R skill/tsp "$stage/skill/"
+    cp docs/spec.md "$stage/skill/tsp/spec.md"
+    if (( ${#license[@]} )); then cp LICENSE "$stage/skill/tsp/"; fi
+    tar czf "/out/tsp-skill_${VERSION}.tar.gz" -C "$stage/skill" tsp
+fi
+for platform in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
+    export GOOS=${platform%/*} GOARCH=${platform#*/}
+    case "$GOARCH" in amd64) cpu=x86_64 ;; arm64) cpu=aarch64 ;; esac
+    case "$GOOS" in linux) abi=linux-musl ;; darwin) abi=macos.11.0 ;; windows) abi=windows-gnu ;; esac
+    export CC="zig cc -target $cpu-$abi"
+    if [[ "$GOOS" == darwin ]]; then CC+=" -isysroot /opt/macos -L/opt/macos/usr/lib -F/opt/macos/System/Library/Frameworks"; fi
+    name=tsp
+    if [[ "$GOOS" == windows ]]; then name=tsp.exe; fi
+    archive=tsp_${VERSION}_${GOOS}_${GOARCH}
+    echo "Building $archive"
+    linkflags="-s -w -X main.commit=$COMMIT -X main.version=$VERSION"
+    if [[ "$GOOS" == linux ]]; then linkflags+=" -extldflags=-s"; fi
+    go build -p 2 -buildvcs=false -tags 'netgo osusergo' -trimpath -ldflags "$linkflags" -o "$stage/$name" ./cmd/tsp
+    if [[ "$GOOS" == windows ]]; then
+        (cd "$stage" && python3 -m zipfile -c "/out/$archive.zip" "$name" "${license[@]}")
+    else
+        tar czf "/out/$archive.tar.gz" -C "$stage" "$name" "${license[@]}"
+    fi
+done
+cp INSTALL.md /out/
+for helper in scripts/install/tsp-install.{sh,ps1}; do
+    if [[ -f "$helper" ]]; then cp "$helper" /out/; fi
+done
+cd /out
+sha256sum -- * > "$stage/checksums.txt"
+mv "$stage/checksums.txt" .

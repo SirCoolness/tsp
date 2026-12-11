@@ -1,0 +1,46 @@
+==================
+conditional
+==================
+function test(x: Item) { comptime for f in fields { log(f); } parallel for x in xs { run(x); } let v = do { log(x); x }; }
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (block
+        (for_statement
+          (names
+            (pattern
+              (identifier)))
+          (identifier)
+          (block
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))
+        (for_statement
+          (names
+            (pattern
+              (identifier)))
+          (identifier)
+          (block
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (block
+            (call
+              (identifier)
+              (arguments
+                (identifier)))
+            (identifier)))))))

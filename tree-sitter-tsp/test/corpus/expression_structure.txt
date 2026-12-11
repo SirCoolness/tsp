@@ -1,0 +1,48 @@
+==================
+Expression body at end of file
+==================
+function f(): int => x;
+---
+(source_file (declaration (function_declaration (identifier) (parameters) (type_expression (identifier)) (identifier))))
+
+==================
+Expression body at end of class
+==================
+class C { f(): int => x; }
+---
+(source_file (declaration (aggregate (identifier) (members (method (identifier) (parameters) (type_expression (identifier)) (identifier))))))
+
+==================
+Power binds right and before a sign
+==================
+-2 ** 3 ** 2;
+---
+(source_file (unary (binary (number) (binary (number) (number)))))
+
+==================
+Swap a pair
+==================
+a, b = b, a;
+---
+(source_file (tuple_assignment (identifier) (identifier) (identifier) (identifier)))
+
+==================
+Conditional elements at compile time
+==================
+[comptime if (ok) x]; {comptime if (ok) x};
+---
+(source_file (array (tuple (identifier)) (identifier)) (object (tuple (identifier)) (identifier)))
+
+==================
+Comptime function without attributes
+==================
+comptime function identity<T>(x: T): T { x }
+---
+(source_file (declaration (function_declaration (identifier) (generics (identifier)) (parameters (parameter (identifier) (type_expression (identifier)))) (type_expression (identifier)) (block (identifier)))))
+
+==================
+Continue from a catch handler
+==================
+let page = fetch() catch |_| continue;
+---
+(source_file (binding (names (pattern (identifier))) (catch_expression (call (identifier) (arguments)) (identifier))))

@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Runs the tests in a throwaway container, read-only, with no network.
+# Usage: scripts/test [node] [unittest args]
+#   no args: every test, in python:3.11-slim (the tsp.js checks need node and skip)
+#   node:    the same in node:22, whose Debian carries Python 3.11, so the tsp.js checks run too
+#   browser: the viewer's checks in a real page (tests/test_tsp_browser.py), in an image with node, Python and a
+#            Chromium: Playwright's, or $TSP_BROWSER_IMAGE
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+image=python:3.11-slim
+py=python3
+if [[ "${1:-}" == node ]]; then image=node:22; shift; fi
+if [[ "${1:-}" == browser ]]; then
+    image="${TSP_BROWSER_IMAGE:-mcr.microsoft.com/playwright:v1.58.2-noble}"; shift
+    (( $# )) || set -- tests.test_tsp_browser
+fi
+(( $# )) || set -- discover -s tests -t . -p 'test_*.py'
+exec docker run --rm --network none -u "$(id -u):$(id -g)" -e HOME=/tmp -e PYTHONDONTWRITEBYTECODE=1 \
+    -v "$root:/repo:ro" -w /repo "$image" "$py" -m unittest "$@"

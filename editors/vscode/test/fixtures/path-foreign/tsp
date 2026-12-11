@@ -1,0 +1,4 @@
+#!/bin/sh
+# Another program named tsp (task-spooler queues its arguments as a job): any run but --help is logged.
+if [ "$1" = --help ]; then echo "usage: tsp [-h] [command]  (task spooler)"; exit 0; fi
+echo "$*" >> "${TMPDIR:-/tmp}/tsp-foreign-ran"

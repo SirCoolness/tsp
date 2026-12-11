@@ -1,0 +1,13 @@
+<? params tenant: Tenant, lease: Lease, owed: decimal, daysLate: u16 ?>
+Hi ${tenant.name},
+
+Rent for **${lease.unit}** was due ${daysLate} days ago. With the late fee of ${lease.lateFee |> money}, you owe **${owed |> money}**.
+
+<? if (daysLate > 30) { ?>
+This is now more than a month late. Please call us this week so we can agree a plan.
+<? } else { ?>
+You can pay by transfer to the usual account, quoting `${lease.id}`.
+<? } ?>
+
+Thanks,
+Your landlord

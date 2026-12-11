@@ -1,0 +1,30 @@
+==================
+signature_first
+==================
+let resolve: <P extends keyof Rule>(path: ?P = None) => ?Rule = path => ???;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (generics
+        (identifier)
+        (type_expression
+          (type_expression
+            (identifier))))
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier)))
+          (literal)))
+      (type_expression
+        (type_expression
+          (identifier))))
+    (lambda
+      (identifier)
+      (hole))))

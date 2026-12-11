@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Called by the main-branch workflow after all release assets have been built.
+set -euo pipefail
+: "${ASSETS:?}" "${GITHUB_SHA:?}"
+(cd "$ASSETS" && sha256sum -c checksums.txt)
+state=$(gh api --paginate 'repos/{owner}/{repo}/releases?per_page=100' \
+    --jq '.[] | select(.tag_name == "nightly") | .prerelease')
+[[ -z "$state" || "$state" == true ]] || { echo 'Existing nightly is not a prerelease' >&2; exit 1; }
+title='Type-Safe Prototyping nightly'
+notes="Built from $GITHUB_SHA."$'\n\n'"$(cat scripts/release-notes.md)"
+options=(--prerelease --latest=false --title "$title" --notes "$notes")
+
+if ! git push --force origin "$GITHUB_SHA:refs/tags/nightly"; then
+    echo 'Nightly tag move failed; recreating the tag through the release API.' >&2
+    if [[ "$state" == true ]]; then
+        gh release delete nightly --cleanup-tag --yes
+    else
+        tag=$(gh api 'repos/{owner}/{repo}/git/matching-refs/tags/nightly' --jq '.[] | select(.ref == "refs/tags/nightly") | .ref')
+        if [[ -n "$tag" ]]; then gh api --method DELETE 'repos/{owner}/{repo}/git/refs/tags/nightly'; fi
+    fi
+    gh release create nightly --target "$GITHUB_SHA" "${options[@]}" "$ASSETS"/*
+elif [[ -z "$state" ]]; then
+    gh release create nightly --verify-tag "${options[@]}" "$ASSETS"/*
+else
+    existing=$(gh release view nightly --json assets --jq '.assets[].name')
+    gh release upload nightly "$ASSETS"/* --clobber
+    while IFS= read -r asset; do
+        if [[ -n "$asset" && ! -f "$ASSETS/$asset" ]]; then
+            gh release delete-asset nightly "$asset" --yes
+        fi
+    done <<< "$existing"
+    gh release edit nightly "${options[@]}"
+fi

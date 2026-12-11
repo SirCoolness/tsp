@@ -1,0 +1,42 @@
+==================
+jsx
+==================
+let view = <Panel key={x}><Row />{x}</Panel>;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (jsx_element
+      (path
+        (identifier))
+      (jsx_attribute
+        (identifier)
+        (identifier))
+      (jsx_element
+        (path
+          (identifier)))
+      (identifier)
+      (path
+        (identifier)))))
+
+==================
+JSX spread and custom attributes
+==================
+let panel = <Panel {**props} data-id={id} />;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (jsx_element
+      (path
+        (identifier))
+      (jsx_attribute
+        (identifier))
+      (jsx_attribute
+        (identifier)))))

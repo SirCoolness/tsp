@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "tsp",
+      "scope": "source.tsp",
+      "path": ".",
+      "file-types": [
+        "tsp"
+      ],
+      "injection-regex": "^tsp$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "links": {
+      "repository": "https://github.com/SirCoolness/tsp"
+    }
+  }
+}

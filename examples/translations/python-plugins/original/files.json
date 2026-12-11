@@ -1,0 +1,1 @@
+["hub/plugin.py", "hub/loader.py", "hub/events.py", "hub/state.py", "hub/plugins/lights.py", "hub/plugins/thermostat.py", "hub/plugins/presence.py"]

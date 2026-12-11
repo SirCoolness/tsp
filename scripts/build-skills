@@ -1,0 +1,266 @@
+#!/usr/bin/env python3
+"""Build the skill's release artifacts: one ready-to-install archive per agent harness.
+
+    scripts/build-skills <version> <outdir>
+
+Run from anywhere; it reads the repository this file is in, and nothing else (no network). <version> is a release's
+version (`0.0.1`) or `nightly`. The release pipeline runs it, on every release and nightly. Into <outdir> it writes
+`tsp-skill_<version>_<harness>.tar.gz` for each harness in HARNESSES. Each archive holds:
+
+    INSTALL.md      that harness's own install steps: where it goes on each OS, how to reload, verify and uninstall
+    install.json    the same as data, for the release's INSTALL.md and its scripts to read
+    tsp/            the folder to copy into the harness's skills folder:
+        *.md                            every file of skill/tsp/: SKILL.md and the files it links
+        spec.md                         generated: docs/spec.md, byte for byte
+        house-rules.md                  generated: the "House rules" section of docs/spec.md, word for word
+        VERSION                         one line: the version, then the commit when it is known ($COMMIT, else git)
+        LICENSE                         when the repository has one at its root
+
+Every harness here reads the Agent Skills layout (a folder with a SKILL.md) from a skills folder of its own, so `tsp/`
+is the same in each today. A harness whose format parts ways later changes its entry here only.
+
+The archives are reproducible: the same sources give the same bytes."""
+import gzip
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKILL = ROOT / "skill" / "tsp"
+OSES = ("macos", "linux", "windows")
+FILE_CHECK = "the folder holds SKILL.md and spec.md"
+NEW_SESSION = "none: a session started after the copy has it; one already running may not"
+
+# One entry per artifact. `home` is the skills folder under the user's home, `/`-separated, the same on every OS.
+# `verified` says how far the entry was checked: against the harness's documentation, never on a running harness.
+HARNESSES = {
+    "claude": {
+        "name": "Claude Code",
+        "home": ".claude/skills",
+        "profiles": "Each other config folder is a profile with skills of its own: the folder CLAUDE_CONFIG_DIR names, "
+                    "then `skills` inside it.",
+        "reload": NEW_SESSION,
+        "verify": [FILE_CHECK, "in a new session, `/tsp` is offered when you type `/`"],
+        "docs": "https://code.claude.com/docs/en/skills",
+        "verified": "the folder and CLAUDE_CONFIG_DIR: its documentation",
+    },
+    "agents": {
+        "name": "Codex, and every harness that reads the shared folder",
+        "home": ".agents/skills",
+        "profiles": "GitHub Copilot CLI, Cursor, Gemini CLI, OpenCode and Windsurf read this folder too, and so may other "
+                    "tools: a copy here is loaded by each of them that is installed. Codex also reads `skills` in its home (CODEX_HOME, default `~/.codex`), "
+                    "kept for compatibility: look there for an earlier copy before adding this one.",
+        "reload": "none: Codex picks up a changed skills folder; restart it if the skill doesn't show",
+        "verify": [FILE_CHECK, "in Codex, `/skills` lists `tsp`"],
+        "docs": "https://developers.openai.com/codex/skills",
+        "verified": "the folder: its documentation. `/skills` and the reload: not checked",
+    },
+    "cursor": {
+        "name": "Cursor",
+        "home": ".cursor/skills",
+        "profiles": "Cursor also reads `~/.agents/skills`, `~/.claude/skills` and `~/.codex/skills`: a `tsp` in one of "
+                    "those is already loaded, and a second copy here would show twice.",
+        "reload": NEW_SESSION,
+        "verify": [FILE_CHECK, "Cursor Settings, Rules lists `tsp` among the skills the agent decides to use"],
+        "docs": "https://cursor.com/docs/context/skills",
+        "verified": "the folders: its documentation. where the settings list it: not checked",
+    },
+    "gemini": {
+        "name": "Gemini CLI",
+        "home": ".gemini/skills",
+        "profiles": "Gemini CLI also reads `~/.agents/skills`, which wins over this folder when both hold `tsp`.",
+        "reload": "`/skills reload` in a running session",
+        "verify": [FILE_CHECK, "`gemini skills list` names `tsp`"],
+        "docs": "https://geminicli.com/docs/cli/skills/",
+        "verified": "the folders and both commands: its documentation",
+    },
+    "opencode": {
+        "name": "OpenCode",
+        "home": ".config/opencode/skills",
+        "profiles": "OpenCode also reads `~/.agents/skills` and `~/.claude/skills`: a `tsp` in one of those is already "
+                    "loaded.",
+        "reload": NEW_SESSION,
+        "verify": [FILE_CHECK],
+        "docs": "https://opencode.ai/docs/skills/",
+        "verified": "the folders: its documentation. the Windows path: not checked",
+    },
+    "windsurf": {
+        "name": "Windsurf",
+        "home": ".codeium/windsurf/skills",
+        "profiles": "A newer Windsurf (Devin Desktop) keeps skills in `~/.config/devin/skills` instead: use the one "
+                    "that exists. `~/.codeium/windsurf-next` is a second install with a skills folder of its own. "
+                    "Both also read `~/.agents/skills`.",
+        "reload": NEW_SESSION,
+        "verify": [FILE_CHECK],
+        "docs": "https://docs.windsurf.com/windsurf/cascade/skills",
+        "verified": "`~/.config/devin/skills` and `~/.agents/skills`: its documentation. `~/.codeium/windsurf/skills`: "
+                    "not checked",
+    },
+    "rules": {
+        "name": "a harness that reads rules files and no skill folders",
+        "home": ".agents/skills",
+        "profiles": "The folder goes to the shared skills folder, where the block in `tsp/RULES.md` points.",
+        "register": "Add the block in `tsp/RULES.md`, unchanged, to the harness's user rules file (`~/.codex/AGENTS.md`, "
+                    "`~/.gemini/GEMINI.md`, `~/.config/opencode/AGENTS.md`, `~/.claude/CLAUDE.md`; Cursor: paste it "
+                    "under Settings, Rules). Ask the user first: it is their file. Never for a harness that reads "
+                    "the skill folder: it would load twice.",
+        "reload": NEW_SESSION,
+        "verify": [FILE_CHECK, "the rules file holds one block between `<!-- tsp:begin -->` and `<!-- tsp:end -->`"],
+        "docs": "https://agents.md",
+        "verified": "the rules file paths: not checked",
+    },
+}
+
+
+def commit():
+    if os.environ.get("COMMIT"):
+        return os.environ["COMMIT"]
+    try:
+        done = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    return done.stdout.strip() if done.returncode == 0 else ""
+
+
+def house_rules(spec):
+    """The spec's "House rules" section, from its heading to the next one of its level, as a file of its own."""
+    found = re.search(r"^### House rules\n(.*?)(?=^#{1,3} )", spec, re.M | re.S)
+    if not found:
+        raise SystemExit('docs/spec.md has no "### House rules" section to build house-rules.md from')
+    return ("# House rules\n\nGenerated from the \"House rules\" section of [spec.md](spec.md). They are part of the "
+            "design: a design in another form is harder to read at a glance, and reading is what TSP is for.\n"
+            + found.group(1).rstrip("\n") + "\n")
+
+
+def skill_tree(version):
+    """The files of tsp/, by name. The same for every harness today (see the module's note)."""
+    files = {path.name: path.read_bytes() for path in sorted(SKILL.glob("*.md"))}
+    spec = (ROOT / "docs" / "spec.md").read_bytes()
+    for generated in ("spec.md", "house-rules.md", "VERSION", "LICENSE"):
+        if generated in files:
+            raise SystemExit(f"skill/tsp/{generated} is generated: delete the committed copy")
+    files["spec.md"] = spec
+    files["house-rules.md"] = house_rules(spec.decode()).encode()
+    files["VERSION"] = " ".join(filter(None, (version, commit()))).encode() + b"\n"
+    if (ROOT / "LICENSE").is_file():
+        files["LICENSE"] = (ROOT / "LICENSE").read_bytes()
+    return files
+
+
+def targets(home):
+    unix = f"~/{home}"
+    return {"macos": unix, "linux": unix, "windows": "%USERPROFILE%\\" + home.replace("/", "\\")}
+
+
+def manifest(harness, version, files):
+    entry = HARNESSES[harness]
+    uninstall = [
+        "undo what the install recorded for this folder, and only that. The record is "
+        "`~/.local/share/tsp/install-record` (Windows: `%LOCALAPPDATA%\\tsp\\install-record`)",
+        "`created <folder>`: delete the folder",
+        "`replaced <folder> backup <path>`: delete the folder, then move the backup back in its place",
+        "`reused <folder>`: leave it. It was there before the install",
+        "copied by hand, with no record: delete the `tsp` folder you copied",
+    ]
+    if "register" in entry:
+        uninstall.append("`edited <rules file>`: remove everything from `<!-- tsp:begin -->` to `<!-- tsp:end -->` in it")
+    return {
+        "harness": harness,
+        "name": entry["name"],
+        "version": version,
+        "copy": {"from": "tsp", "to": "tsp", "files": sorted(files)},
+        "targets": targets(entry["home"]),
+        "profiles": entry["profiles"],
+        "register": entry.get("register", ""),
+        "reload": entry["reload"],
+        "verify": entry["verify"],
+        "uninstall": uninstall,
+        "docs": entry["docs"],
+        "verified": entry["verified"],
+    }
+
+
+def steps(data):
+    """The artifact's INSTALL.md, written from its install.json so the two can't differ."""
+    lines = [
+        f"# Install the TSP skill: {data['name']}",
+        "",
+        f"For an agent. This archive is the TSP skill, version `{data['version']}`, laid out for this harness: the "
+        "folder `tsp/` beside this file is copied whole into the harness's skills folder. `install.json` says the "
+        "same as data.",
+        "",
+        "## Where it goes",
+        "",
+        *[f"- {os_name}: `{data['targets'][os_name]}`, giving `tsp` inside it" for os_name in OSES],
+        "",
+        data["profiles"],
+        "",
+        "## Steps",
+        "",
+        "1. Look first. A `tsp` already in the target: compare it with this one. The same: nothing to do. Different: "
+        "ask the user before replacing it, and keep the old one as a backup. The target or a folder above it is a "
+        "link: something else manages it, so ask before writing through it.",
+        "2. Copy `tsp/` into the target, as `tsp`. With the release's `INSTALL.md` this is its script, which makes "
+        f"the checks of step 1: `look skill {data['harness']} <target>`, then `put skill {data['harness']} <target>`.",
+    ]
+    if data["register"]:
+        lines.append(f"3. Register it. {data['register']}")
+    lines += [
+        f"{4 if data['register'] else 3}. Reload: {data['reload']}.",
+        "",
+        "## Verify",
+        "",
+        *[f"- {check}" for check in data["verify"]],
+        "",
+        "## Uninstall",
+        "",
+        *[f"- {step}" for step in data["uninstall"]],
+        "",
+        "## Checked against",
+        "",
+        f"- {data['docs']}",
+        f"- {data['verified']}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def archive(path, files):
+    raw = io.BytesIO()
+    with tarfile.open(fileobj=raw, mode="w", format=tarfile.PAX_FORMAT) as tar:
+        folder = tarfile.TarInfo("tsp")
+        folder.type, folder.mode = tarfile.DIRTYPE, 0o755
+        tar.addfile(folder)
+        for name in sorted(files):
+            info = tarfile.TarInfo(name)
+            info.size, info.mode = len(files[name]), 0o644
+            tar.addfile(info, io.BytesIO(files[name]))
+    with open(path, "wb") as out, gzip.GzipFile(fileobj=out, mode="wb", filename="", mtime=0) as packed:
+        packed.write(raw.getvalue())
+
+
+def main(argv):
+    if len(argv) != 3 or not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+|nightly", argv[1]):
+        print("usage: scripts/build-skills <version> <outdir>   (version: 0.0.1, or nightly)", file=sys.stderr)
+        return 2
+    version, out = argv[1], Path(argv[2])
+    out.mkdir(parents=True, exist_ok=True)
+    skill = skill_tree(version)
+    for harness in HARNESSES:
+        data = manifest(harness, version, skill)
+        files = {f"tsp/{name}": body for name, body in skill.items()}
+        files["install.json"] = (json.dumps(data, indent=2) + "\n").encode()
+        files["INSTALL.md"] = steps(data).encode()
+        path = out / f"tsp-skill_{version}_{harness}.tar.gz"
+        archive(path, files)
+        print(path.name)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

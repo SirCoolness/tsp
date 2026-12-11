@@ -1,0 +1,25 @@
+==================
+pointers
+==================
+function swap(xs: [*]int) { *xs = *(xs + 1); }
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier)))))
+      (block
+        (binary
+          (unary
+            (identifier))
+          (unary
+            (tuple
+              (binary
+                (identifier)
+                (number)))))))))

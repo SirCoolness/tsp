@@ -1,0 +1,28 @@
+<? params game: Game, top: list[Player], rising: list[Player], updated: instant ?>
+<!doctype html>
+<html>
+    <head>
+        <title>${game.title}: leaderboard</title>
+    </head>
+    <body>
+        <h1>${game.title}</h1>
+        <? /* pipe style: the list is a value, each player mapped to an <li> */ ?>
+        <ol class="board">
+            ${top |> map(player =>
+                <li class={if (player.isFriend) { "friend" }}>
+                    <span>{player.name}</span> <b>{player.score}</b>
+                </li>
+            )}
+        </ol>
+        <h2>Rising this week</h2>
+        <? /* loop style: a for loop whose body is the markup, printed as it runs */ ?>
+        <ol class="rising">
+            <? for player in rising {
+                <li class={if (player.isFriend) { "friend" }}>
+                    <span>{player.name}</span> <b>+{player.gained}</b>
+                </li>
+            } ?>
+        </ol>
+        <p class="updated">Updated ${updated |> format("HH:mm")}</p>
+    </body>
+</html>

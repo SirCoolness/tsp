@@ -1,0 +1,106 @@
+==================
+basics
+==================
+let n: int = 10 ** 30;
+let half = n // 2;
+let due = 2026-12-11;
+let label = if (n > 500) { "large" } else { "small" };
+for k, v in totals.items() {
+    log(`${k}: ${v}`);
+}
+function later(x: Score): str { ??? }
+let report = path |> read |> parse(_, strict = true);
+let all = [*seen, *more.ids];
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (binary
+      (number)
+      (number)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (binary
+      (identifier)
+      (number)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (number))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (conditional
+      (tuple
+        (binary
+          (identifier)
+          (number)))
+      (block
+        (string))
+      (block
+        (string))))
+  (for_statement
+    (names
+      (pattern
+        (identifier))
+      (pattern
+        (identifier)))
+    (call
+      (member
+        (identifier)
+        (identifier))
+      (arguments))
+    (block
+      (call
+        (identifier)
+        (arguments
+          (template
+            (identifier)
+            (identifier))))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (identifier))
+      (block
+        (hole))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (binary
+      (binary
+        (identifier)
+        (identifier))
+      (call
+        (identifier)
+        (arguments
+          (identifier)
+          (binary
+            (identifier)
+            (literal))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (array
+      (unary
+        (identifier))
+      (unary
+        (member
+          (identifier)
+          (identifier))))))

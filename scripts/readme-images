@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Draws the README's images again, in a throwaway container with no network: the hero, and each ```tsp block of
+# README.md in GitHub's light and dark code colours (scripts/readme-images.js says how). Run it after the README's
+# code, the media-transcoder example or the highlighter changes. Only docs/ is written.
+# Usage: scripts/readme-images
+#   the image needs node 22 or later, Python 3.11 or later and a Chromium: Playwright's, or $TSP_BROWSER_IMAGE
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+image="${TSP_BROWSER_IMAGE:-mcr.microsoft.com/playwright:v1.58.2-noble}"
+exec docker run --rm --network none -u "$(id -u):$(id -g)" -e HOME=/tmp \
+    -v "$root:/repo:ro" -v "$root/docs:/repo/docs" -w /repo "$image" bash -c '
+        chromium=${TSP_CHROMIUM:-$(ls /ms-playwright/chromium-*/chrome-linux*/chrome 2>/dev/null | head -1)}
+        chromium=${chromium:-$(command -v chromium || command -v chromium-browser || command -v google-chrome)}
+        exec node scripts/readme-images.js "$chromium"'

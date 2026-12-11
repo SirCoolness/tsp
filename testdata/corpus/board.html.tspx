@@ -1,0 +1,24 @@
+<? params top: list[Player] ?>
+<- tag
+<ol class="board">
+${top |> map(p =>
+/* <- punctuation */
+/*    ^ operator */
+    <li class={if (p.isFriend) { "friend" }}>
+/*      ^ property */
+/*             ^ keyword */
+/*                               ^ string */
+        <span>{p.name}</span>
+/*               ^ property */
+    </li>
+)}
+</ol>
+<? for p in top {
+/* <- tag */
+/* ^ keyword */
+    <li class={p.rank}>
+/*      ^ property */
+/*                ^ property */
+    </li>
+} ?>
+</ol>

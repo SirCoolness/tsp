@@ -1,0 +1,262 @@
+==================
+Round two declarations and expressions
+==================
+namespace .Page;
+namespace .View { let root = ..Root; }
+settings { namespaces.fileLevel = true; templates.naming = .snakeCase; }
+none Hidden;
+none Broken(code: int);
+const missing = None.Broken(1);
+type Props = { class: str; active?: bool };
+class Widget(protected value: int) {
+    static const LIMIT = 3;
+    constructor { return { initial = value }; }
+    count: int = { let x = initial; x };
+    after { log(this.count); }
+    clone(): Self { ??? "implement" : Self }
+}
+@swizzle("rg") struct Pixel { r: int; g: int; group gr = (g, r); }
+let pair = p.(r, g);
+let lift = async (x) => await load(x);
+let view = <div class="on"/>;
+if (shape is let c: Circle) { draw(c); }
+let cast = shape as Circle;
+let range = 1..4;
+let shown = switch item { Some(let n) => n, _ => ??? : int };
+comptime for T in [Track, Album] { @name(`${T.name}View`) class _ {} }
+function sketch() { ??? "finish" }
+---
+
+(source_file
+  (namespace_header
+    (namespace_path
+      (identifier)))
+  (namespace_block
+    (namespace_path
+      (identifier))
+    (binding
+      (names
+        (pattern
+          (identifier)))
+      (shorthand
+        (identifier))))
+  (settings_block
+    (setting
+      (path
+        (identifier)
+        (identifier)))
+    (setting
+      (path
+        (identifier)
+        (identifier))
+      (shorthand
+        (identifier))))
+  (declaration
+    (none_declaration
+      (identifier)))
+  (declaration
+    (none_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (member
+        (literal)
+        (identifier))
+      (arguments
+        (number))))
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (object_type
+          (object_field
+            (identifier)
+            (type_expression
+              (identifier)))
+          (object_field
+            (identifier)
+            (type_expression
+              (identifier)))))))
+  (declaration
+    (aggregate
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (members
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (number))
+        (block
+          (unary
+            (object
+              (binary
+                (identifier)
+                (identifier)))))
+        (property
+          (identifier)
+          (type_expression
+            (identifier))
+          (block
+            (binding
+              (names
+                (pattern
+                  (identifier)))
+              (identifier))
+            (identifier)))
+        (block
+          (call
+            (identifier)
+            (arguments
+              (member
+                (identifier)
+                (identifier)))))
+        (method
+          (identifier)
+          (parameters)
+          (type_expression
+            (identifier))
+          (block
+            (hole
+              (string)
+              (type_expression
+                (identifier))))))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (string)))
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (identifier)
+          (type_expression
+            (identifier)))
+        (property
+          (identifier)
+          (type_expression
+            (identifier)))
+        (group_declaration
+          (identifier)
+          (identifier)
+          (identifier)))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (selection
+      (identifier)
+      (identifier)
+      (identifier)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (async_lambda
+      (lambda
+        (tuple
+          (identifier))
+        (unary
+          (call
+            (identifier)
+            (arguments
+              (identifier)))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (jsx_element
+      (path
+        (identifier))
+      (jsx_attribute
+        (identifier)
+        (string))))
+  (if_statement
+    (tuple
+      (is_pattern
+        (identifier)
+        (case_pattern
+          (match_pattern
+            (identifier)
+            (type_expression
+              (identifier))))))
+    (block
+      (call
+        (identifier)
+        (arguments
+          (identifier)))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (as_expression
+      (identifier)
+      (type_expression
+        (identifier))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (binary
+      (number)
+      (number)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (switch_expression
+      (identifier)
+      (switch_arm
+        (case_pattern
+          (payload_pattern
+            (identifier)
+            (tuple_pattern
+              (case_pattern
+                (match_pattern
+                  (identifier))))))
+        (identifier))
+      (switch_arm
+        (case_pattern
+          (identifier))
+        (hole
+          (type_expression
+            (identifier))))))
+  (for_statement
+    (names
+      (pattern
+        (identifier)))
+    (array
+      (identifier)
+      (identifier))
+    (block
+      (declaration
+        (attribute
+          (identifier)
+          (arguments
+            (template
+              (member
+                (identifier)
+                (identifier)))))
+        (aggregate
+          (identifier)
+          (members)))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters)
+      (block
+        (hole
+          (string))))))

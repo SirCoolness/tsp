@@ -1,0 +1,32 @@
+id = "tsp"
+name = "TSP"
+version = "0.0.1"
+schema_version = 1
+authors = ["Akiva Silver <me@akiva.dev>"]
+description = "TSP and TSPX: tree-sitter highlighting and the tsp language server"
+repository = "https://github.com/SirCoolness/tsp"
+
+# Both grammars live in this repo. Bump `rev` when tree-sitter-tsp changes on main.
+[grammars.tsp]
+repository = "https://github.com/SirCoolness/tsp"
+rev = "1667e6d8db14fdece12f7a2880092785f78b786e"
+path = "tree-sitter-tsp"
+
+[grammars.tspx]
+repository = "https://github.com/SirCoolness/tsp"
+rev = "1667e6d8db14fdece12f7a2880092785f78b786e"
+path = "tree-sitter-tsp/tspx"
+
+[language_servers.tsp]
+name = "TSP Language Server"
+languages = ["TSP", "TSPX"]
+
+[language_servers.tsp.language_ids]
+"TSP" = "tsp"
+"TSPX" = "tspx"
+
+# Runs `<tsp on PATH> --help` to tell our tsp from other tools of that name before starting it.
+[[capabilities]]
+kind = "process:exec"
+command = "*"
+args = ["--help"]

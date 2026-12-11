@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Package the current commit in Docker. Each editor build script runs its own container.
+set -euo pipefail
+root=$(cd "$(dirname "$0")/.." && pwd)
+out=${1:-"$root/dist"}
+version=${VERSION:-0.0.1}
+[[ $version == nightly || $version =~ ^0\.0\.[0-9]+$ ]] || { echo "invalid release version: $version" >&2; exit 1; }
+commit=$(git -C "$root" rev-parse HEAD)
+work=$(mktemp -d)
+# editor builds run as root in their containers: clear what they left through a container when rm can't
+trap 'rm -rf "$work" 2>/dev/null || { docker run --rm -v "$work":/w alpine rm -rf /w/source /w/assets >/dev/null 2>&1; rm -rf "$work" 2>/dev/null; } || true' EXIT
+stage=$work/assets
+mkdir "$stage"
+
+# A fresh checkout gives the editor hooks an empty dist/ and ties every asset to COMMIT.
+git clone --quiet --no-hardlinks --no-checkout "$root" "$work/source"
+git -C "$work/source" checkout --quiet --detach "$commit"
+src=$work/source
+inputs=(INSTALL.md docs/spec.md)
+if [[ ! -f "$src/scripts/build-skills" ]]; then inputs+=(skill/tsp/SKILL.md); fi
+for input in "${inputs[@]}"; do
+    [[ -f "$src/$input" ]] || { echo "missing release input at $commit: $input" >&2; exit 1; }
+done
+
+shopt -s nullglob
+for hook in "$src"/editors/*/build.sh; do
+    (cd "$src" && VERSION="$version" bash "$hook")
+    # CI runners have little disk: drop each editor's build images before the next one pulls its own
+    if [[ ${TSP_RELEASE_PRUNE:-} == 1 ]]; then
+        docker images --format '{{.Repository}}:{{.Tag}}' | grep -v '^tsp-release:' | xargs -r docker rmi -f >/dev/null 2>&1 || true
+        docker builder prune -af >/dev/null 2>&1 || true
+    fi
+    produced=false
+    for asset in "$src"/dist/*; do
+        [[ -f $asset ]] || continue
+        name=${asset##*/}
+        # Editor metadata carries the plugin's own version. Download names follow the release channel.
+        case "$name" in
+            tsp-vscode-*.vsix) name=tsp-vscode-$version.vsix ;;
+            tsp-jetbrains-*.zip) name=tsp-jetbrains-$version.zip ;;
+            tsp-zed-*.tar.gz) name=tsp-zed-$version.tar.gz ;;
+        esac
+        [[ ! -e "$stage/$name" ]] || { echo "duplicate editor asset: $name" >&2; exit 1; }
+        mv "$asset" "$stage/$name"
+        produced=true
+    done
+    [[ $produced == true ]] || { echo "$hook produced no release assets in dist/" >&2; exit 1; }
+done
+
+image=${TSP_RELEASE_IMAGE:-}
+if [[ -z $image ]]; then
+    image=$(docker build -q -f "$src/scripts/release.Dockerfile" "$src")
+fi
+args=()
+if [[ -n "${TSP_RELEASE_CACHE:-}" ]]; then
+    mkdir -p "$TSP_RELEASE_CACHE"
+    args+=(-v "$TSP_RELEASE_CACHE:/tmp/cache")
+fi
+docker run --rm --network none --cpus 3 -u "$(id -u):$(id -g)" -e HOME=/tmp/cache \
+    -e VERSION="$version" -e COMMIT="$commit" "${args[@]}" \
+    -v "$src:/src:ro" -v "$stage:/out" "$image" ./scripts/package-release
+mkdir -p "$out"
+mv "$stage"/* "$out/"

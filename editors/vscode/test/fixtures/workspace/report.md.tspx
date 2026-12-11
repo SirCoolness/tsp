@@ -1,0 +1,6 @@
+<? params title: str, players: list[Player] ?>
+# ${title}
+
+<? for player in players { ?>
+- **${player.name}**: ${player.score}
+<? } ?>

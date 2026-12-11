@@ -1,0 +1,1 @@
+["config/twofactor.php", "app/Auth/TwoFactor/TwoFactorManager.php", "app/Auth/TwoFactor/TwoFactorMethod.php", "app/Auth/TwoFactor/TotpMethod.php", "app/Auth/TwoFactor/SmsMethod.php", "app/Auth/TwoFactor/EmailMethod.php", "app/Models/Concerns/HasTwoFactor.php", "app/Http/Controllers/TwoFactorController.php"]

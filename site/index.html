@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TSP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="hide-tags">
+<header class="bar">
+  <div class="brand"><span class="logo">TSP</span> <span id="project">loading…</span></div>
+  <div class="nav-buttons">
+    <button id="back" title="Back (Alt+←, Cmd+[)">←</button>
+    <button id="fwd" title="Forward (Alt+→, Cmd+])">→</button>
+  </div>
+  <div class="search">
+    <input id="q" placeholder="Go to symbol…  (Ctrl+P)" autocomplete="off" spellcheck="false">
+    <div id="qres" class="qres" hidden></div>
+  </div>
+  <span id="viewctl"></span>
+</header>
+<main>
+  <aside class="side">
+    <section class="pane open" id="pane-explorer">
+      <div class="pane-head" data-pane="explorer"><span class="chev"></span><span id="explorer-title">Explorer</span><button id="expandall" class="pane-act" title="Expand all folders">+</button></div>
+      <div id="tree" class="tree pane-body" tabindex="0" role="tree" aria-label="Files"></div>
+    </section>
+    <section class="pane open" id="pane-outline">
+      <div class="pane-head" data-pane="outline"><span class="chev"></span>Outline</div>
+      <div id="outline" class="outline pane-body"></div>
+    </section>
+    <section class="pane" id="pane-features">
+      <div class="pane-head" data-pane="features"><span class="chev"></span>Features in this file</div>
+      <div id="features" class="features pane-body"></div>
+    </section>
+    <section class="pane" id="pane-help">
+      <div class="pane-head" data-pane="help"><span class="chev"></span>How to use</div>
+      <ul class="help pane-body">
+        <li><b>Hover</b> a name: a preview of its definition, a flow as its graph, a function as its code. Hover a keyword (<code>defer</code>, <code>spawn</code>, <code>|&gt;</code>…) for the feature and the language it comes from.</li>
+        <li><b>Click</b> a name: the preview stays, as a card, and its references are listed below. A click inside the card moves it on to that name; the tree over the card shows what was opened from what, and a sideways scroll walks back and forward through it. <b>Focus</b> opens what the card shows in the editor.</li>
+        <li><b>Ctrl-click</b>, <b>Cmd-click</b> or a middle click on a name: go to where it's defined.</li>
+        <li><b>Explorer</b>: ↑ ↓ to move, ← → to fold and unfold, Enter to open.</li>
+        <li><b>Alt+←/→</b> (or <b>Cmd+[</b> and <b>Cmd+]</b>) or the arrows: back and forward, in the card while the pointer is on it. <b>Ctrl+P</b>: find any symbol.</li>
+        <li>A translation (a folder with <code>original/</code> and <code>tsp/</code>) opens side by side: the original left, its TSP right.</li>
+        <li><b>House / Familiar / Side by side</b>: the same file with each TSP idiom in the form a TS reader knows (pipes as nested calls, <code>for (const x of xs)</code>, <code>.filter().map()</code>, <code>T | null</code>, try/catch, <code>finally</code>…). A line marked in yellow holds a construct shown as written.</li>
+        <li>Hover a <code>|&gt;</code> for the same chain as nested calls and its stages; a deep nesting for its pipe; an enum-keyed object for its table; a <code>@packed struct</code> for its bits.</li>
+        <li>Shaded lines are another language inside TSP (<code>&lt;?python … ?&gt;</code>). In a template (<code>name.md.tspx</code>) the text is plain and the TSP in <code>${ }</code> and <code>&lt;? ?&gt;</code> is highlighted.</li>
+        <li>A file with a <code>flow</code> opens as a <b>Graph</b>: its inputs in one card on the left, each node a card with the value it gives on its right and what it reads on its left. A stage that is a flow has a <b>▸</b>: it draws that flow in place, one position to the right. A branch (<code>if</code>, <code>switch</code>) has a row and a ◆ socket per arm, each arm's stage a card of its own; a filter's <code>rest</code> is a hollow socket. A stage's mark says what hover shows: ◆ a graph, <code>{ }</code> code, <code>???</code> a hole. Drag the background to pan, in a card too.</li>
+        <li>In the code, an argument passed by position shows its parameter's name before it, muted. <b>Inlay hints: on | off</b> in the header hides them.</li>
+        <li id="levels-help" hidden><b>Levels</b>: a project, and any folder with a file of its own name (<code>x/x.tsp</code>), reads top down. L0 is that file (or the project's top files when it has none), L1 each part's <code>index.tsp</code>, L2 its stages, L3 the detail below.</li>
+        <li>The margin shows who decided each line: <span class="own-key user"></span>you, <span class="own-key agent"></span>an agent. <b>All / Yours / Agent's</b> filters the lines; <b>show tags</b> reveals the <code>@user</code> / <code>@agent</code> tags behind it.</li>
+      </ul>
+    </section>
+  </aside>
+  <section class="center">
+    <div class="groups" id="groups">
+      <section class="group" id="g-side" hidden>
+        <div id="tabs2" class="tabs"></div>
+        <div id="crumbs2" class="crumbs"><span id="crumbpath2" class="crumbpath"></span><span id="pairinfo2" class="pairinfo"></span></div>
+        <div id="editor2" class="editor"></div>
+      </section>
+      <section class="group" id="g-main">
+        <div id="tabs" class="tabs"></div>
+        <div id="crumbs" class="crumbs"><span id="crumbpath" class="crumbpath"></span><span id="pairinfo" class="pairinfo"></span></div>
+        <div id="editor" class="editor"></div>
+        <div id="graph" class="graph" hidden></div>
+      </section>
+    </div>
+    <div class="bottom">
+      <div class="pane-title" id="refs-title">References</div>
+      <div id="refs" class="refs"><div class="empty">Click a name to see where it's used.</div></div>
+    </div>
+  </section>
+</main>
+<div id="pin" class="pin" tabindex="-1" hidden>
+  <div id="pin-tree" class="pin-tree" hidden></div>
+  <div class="pin-head">
+    <button id="pin-back" class="ib" title="Back in this card (Alt+←)">←</button>
+    <button id="pin-fwd" class="ib" title="Forward in this card (Alt+→)">→</button>
+    <span id="pin-title" class="pin-title"></span>
+    <button id="pin-focus" class="pin-focus" title="Open it in the editor">Focus</button>
+    <button id="pin-close" class="ib" title="Close (Esc)">×</button>
+  </div>
+  <div id="pin-body" class="pin-body"></div>
+</div>
+<div id="tip" class="tip" hidden></div>
+<script src="tsp.js"></script>
+<script src="nav.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

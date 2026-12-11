@@ -1,0 +1,24 @@
+==================
+template_marks
+==================
+\${literal} \<?literal <?+ if (ok) { -?>${expr({a: 1})}<?- } +?>
+---
+
+(source_file
+  (text)
+  (tag
+    (code
+      (if_statement
+        (tuple
+          (identifier))
+        (block
+          (template_gap
+            (output
+              (expression
+                (call
+                  (identifier)
+                  (arguments
+                    (object
+                      (pair
+                        (identifier)
+                        (number)))))))))))))

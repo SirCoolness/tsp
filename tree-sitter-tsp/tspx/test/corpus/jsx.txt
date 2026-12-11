@@ -1,0 +1,117 @@
+==================
+JSX inside TSP output and code
+==================
+${ top |> map(p =>
+  <li class={if (p.isFriend) { "friend" }}>
+    <span>{p.name}</span>
+  </li>)}
+<? let label =
+  <span>{title}</span>; ?>
+---
+
+(source_file
+  (output
+    (expression
+      (binary
+        (identifier)
+        (call
+          (identifier)
+          (arguments
+            (lambda
+              (identifier)
+              (jsx_element
+                (path
+                  (identifier))
+                (jsx_attribute
+                  (identifier)
+                  (conditional
+                    (tuple
+                      (member
+                        (identifier)
+                        (identifier)))
+                    (block
+                      (string))))
+                (jsx_text)
+                (jsx_element
+                  (path
+                    (identifier))
+                  (member
+                    (identifier)
+                    (identifier))
+                  (path
+                    (identifier)))
+                (jsx_text)
+                (path
+                  (identifier)))))))))
+  (text)
+  (tag
+    (code
+      (binding
+        (names
+          (pattern
+            (identifier)))
+        (jsx_element
+          (path
+            (identifier))
+          (identifier)
+          (path
+            (identifier)))))))
+
+==================
+JSX statements print in a template loop
+==================
+<? for p in top {
+  <li class={if (p.isFriend) { "friend" }}>
+    <span>{p.name}</span> <b>{p.score}</b>
+  </li>
+  <hr />
+} ?>
+---
+
+(source_file
+  (tag
+    (code
+      (for_statement
+        (names
+          (pattern
+            (identifier)))
+        (identifier)
+        (block
+          (print_statement
+            (jsx_element
+              (path
+                (identifier))
+              (jsx_attribute
+                (identifier)
+                (conditional
+                  (tuple
+                    (member
+                      (identifier)
+                      (identifier)))
+                  (block
+                    (string))))
+              (jsx_text)
+              (jsx_element
+                (path
+                  (identifier))
+                (member
+                  (identifier)
+                  (identifier))
+                (path
+                  (identifier)))
+              (jsx_text)
+              (jsx_element
+                (path
+                  (identifier))
+                (member
+                  (identifier)
+                  (identifier))
+                (path
+                  (identifier)))
+              (jsx_text)
+              (path
+                (identifier))))
+          (print_statement
+            (jsx_element
+              (path
+                (identifier)))))))))

@@ -1,0 +1,24 @@
+==================
+shader
+==================
+@shader module M { @binding(0) storage mut cells: list[u32]; }
+---
+
+(source_file
+  (declaration
+    (attribute
+      (identifier))
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (attribute
+            (identifier)
+            (arguments
+              (number)))
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier))
+            (type_expression
+              (identifier))))))))

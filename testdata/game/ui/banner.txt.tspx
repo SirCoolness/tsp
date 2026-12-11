@@ -1,0 +1,4 @@
+<? params round: Round ?>
+<? if (round.phase == Phase.Playing) { ?>
+Now playing: ${caption(round)}
+<? } ?>

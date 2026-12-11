@@ -1,0 +1,2 @@
+<? params name: str ?>
+Welcome, ${name}.

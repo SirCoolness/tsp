@@ -1,0 +1,170 @@
+==================
+types
+==================
+newtype Ref<T> = (str, int);
+record RetryPolicy(tries: u8 = 3, wait: duration = duration.seconds(2));
+record Animation {
+    clips: list[Clip];
+    lazy total: Score => sum([l.points for l in this.clips]);
+}
+@version(2)
+record Prefs {
+    theme: Theme;
+    @version(1) record V1(darkMode: bool);
+    static migrate(old: V1): Prefs => Prefs(theme = if (old.darkMode) { .Dark } else { .Light });
+}
+let file = try patch<Settings>.parse(read("settings.json"));
+let shown = Box<Score>.parse(raw);
+let settings = merge(defaults, file, env);
+---
+
+(source_file
+  (declaration
+    (alias_declaration
+      (identifier)
+      (generics
+        (identifier))
+      (type_expression
+        (type_expression
+          (identifier))
+        (type_expression
+          (identifier)))))
+  (declaration
+    (aggregate
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))
+          (number))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))
+          (call
+            (member
+              (identifier)
+              (identifier))
+            (arguments
+              (number)))))))
+  (declaration
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier))
+            (type_expression
+              (identifier))))
+        (property
+          (identifier)
+          (type_expression
+            (identifier))
+          (call
+            (identifier)
+            (arguments
+              (array
+                (member
+                  (identifier)
+                  (identifier))
+                (comprehension
+                  (names
+                    (pattern
+                      (identifier)))
+                  (member
+                    (identifier)
+                    (identifier))))))))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (number)))
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (identifier)
+          (type_expression
+            (identifier)))
+        (declaration
+          (attribute
+            (identifier)
+            (arguments
+              (number)))
+          (aggregate
+            (identifier)
+            (parameters
+              (parameter
+                (identifier)
+                (type_expression
+                  (identifier))))))
+        (method
+          (identifier)
+          (parameters
+            (parameter
+              (identifier)
+              (type_expression
+                (identifier))))
+          (type_expression
+            (identifier))
+          (call
+            (identifier)
+            (arguments
+              (binary
+                (identifier)
+                (conditional
+                  (tuple
+                    (member
+                      (identifier)
+                      (identifier)))
+                  (block
+                    (shorthand
+                      (identifier)))
+                  (block
+                    (shorthand
+                      (identifier)))))))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (unary
+      (call
+        (member
+          (specialize
+            (identifier)
+            (type_arguments
+              (type_expression
+                (identifier))))
+          (identifier))
+        (arguments
+          (call
+            (identifier)
+            (arguments
+              (string)))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (member
+        (specialize
+          (identifier)
+          (type_arguments
+            (type_expression
+              (identifier))))
+        (identifier))
+      (arguments
+        (identifier))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (identifier)
+      (arguments
+        (identifier)
+        (identifier)
+        (identifier)))))

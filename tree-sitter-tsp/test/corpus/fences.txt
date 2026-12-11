@@ -1,0 +1,38 @@
+==================
+fences
+==================
+let x: str = <??sql select '?>' ??>; let y = <?rust x??>;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (embedded
+      (language)
+      (content)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (embedded
+      (language)
+      (content))))
+
+==================
+Standalone foreign declaration between functions
+==================
+function first() {}
+<?ts function second() {} ?>
+function third() {}
+---
+
+(source_file
+  (declaration
+    (function_declaration (identifier) (parameters) (block)))
+  (embedded (language) (content))
+  (declaration
+    (function_declaration (identifier) (parameters) (block))))

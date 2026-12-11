@@ -1,0 +1,718 @@
+{
+    "name": "tsp",
+    "displayName": "TSP (Type-Safe Prototyping)",
+    "description": "TSP for VS Code and its forks: highlighting for .tsp and .tspx, the TSP language server, and the code browser.",
+    "version": "0.0.1",
+    "preview": true,
+    "publisher": "sircoolness",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/SirCoolness/tsp.git",
+        "directory": "editors/vscode"
+    },
+    "engines": {
+        "vscode": "^1.82.0"
+    },
+    "categories": [
+        "Programming Languages",
+        "Themes"
+    ],
+    "icon": "icons/tsp.png",
+    "main": "./dist/extension.js",
+    "activationEvents": [
+        "workspaceContains:**/*.{tsp,tspx}",
+        "onLanguage:tsp",
+        "onLanguage:tspx",
+        "onLanguage:tspx-html",
+        "onLanguage:tspx-markdown",
+        "onLanguage:tspx-css",
+        "onLanguage:tspx-javascript",
+        "onLanguage:tspx-typescript",
+        "onLanguage:tspx-json",
+        "onLanguage:tspx-yaml",
+        "onLanguage:tspx-sql",
+        "onLanguage:tspx-xml",
+        "onLanguage:tspx-python",
+        "onLanguage:tspx-shellscript"
+    ],
+    "contributes": {
+        "languages": [
+            {
+                "id": "tsp",
+                "aliases": [
+                    "TSP",
+                    "tsp"
+                ],
+                "extensions": [
+                    ".tsp"
+                ],
+                "configuration": "./language-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx",
+                "aliases": [
+                    "TSP template",
+                    "tspx"
+                ],
+                "extensions": [
+                    ".tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-html",
+                "aliases": [
+                    "TSP template (HTML)"
+                ],
+                "extensions": [
+                    ".html.tspx",
+                    ".htm.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-markdown",
+                "aliases": [
+                    "TSP template (Markdown)"
+                ],
+                "extensions": [
+                    ".md.tspx",
+                    ".markdown.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-css",
+                "aliases": [
+                    "TSP template (CSS)"
+                ],
+                "extensions": [
+                    ".css.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-javascript",
+                "aliases": [
+                    "TSP template (JavaScript)"
+                ],
+                "extensions": [
+                    ".js.tspx",
+                    ".mjs.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-typescript",
+                "aliases": [
+                    "TSP template (TypeScript)"
+                ],
+                "extensions": [
+                    ".ts.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-json",
+                "aliases": [
+                    "TSP template (JSON)"
+                ],
+                "extensions": [
+                    ".json.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-yaml",
+                "aliases": [
+                    "TSP template (YAML)"
+                ],
+                "extensions": [
+                    ".yaml.tspx",
+                    ".yml.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-sql",
+                "aliases": [
+                    "TSP template (SQL)"
+                ],
+                "extensions": [
+                    ".sql.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-xml",
+                "aliases": [
+                    "TSP template (XML)"
+                ],
+                "extensions": [
+                    ".xml.tspx",
+                    ".svg.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-python",
+                "aliases": [
+                    "TSP template (Python)"
+                ],
+                "extensions": [
+                    ".py.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            },
+            {
+                "id": "tspx-shellscript",
+                "aliases": [
+                    "TSP template (Shell)"
+                ],
+                "extensions": [
+                    ".sh.tspx"
+                ],
+                "configuration": "./template-configuration.json",
+                "icon": {
+                    "light": "./icons/tsp.svg",
+                    "dark": "./icons/tsp.svg"
+                }
+            }
+        ],
+        "grammars": [
+            {
+                "language": "tsp",
+                "scopeName": "source.tsp",
+                "path": "./syntaxes/tsp.tmLanguage.json",
+                "embeddedLanguages": {
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx",
+                "scopeName": "text.tspx",
+                "path": "./syntaxes/tsp-template.tmLanguage.json",
+                "embeddedLanguages": {
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-html",
+                "scopeName": "text.html.tspx",
+                "path": "./syntaxes/tspx-html.tmLanguage.json",
+                "embeddedLanguages": {
+                    "text.html.basic": "html",
+                    "source.css": "css",
+                    "source.js": "javascript",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-markdown",
+                "scopeName": "text.html.markdown.tspx",
+                "path": "./syntaxes/tspx-markdown.tmLanguage.json",
+                "embeddedLanguages": {
+                    "text.html.markdown": "markdown",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-css",
+                "scopeName": "source.css.tspx",
+                "path": "./syntaxes/tspx-css.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.css": "css",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-javascript",
+                "scopeName": "source.js.tspx",
+                "path": "./syntaxes/tspx-javascript.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.js": "javascript",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-typescript",
+                "scopeName": "source.ts.tspx",
+                "path": "./syntaxes/tspx-typescript.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.ts": "typescript",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-json",
+                "scopeName": "source.json.tspx",
+                "path": "./syntaxes/tspx-json.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.json": "json",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-yaml",
+                "scopeName": "source.yaml.tspx",
+                "path": "./syntaxes/tspx-yaml.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.yaml": "yaml",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-sql",
+                "scopeName": "source.sql.tspx",
+                "path": "./syntaxes/tspx-sql.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.sql": "sql",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-xml",
+                "scopeName": "text.xml.tspx",
+                "path": "./syntaxes/tspx-xml.tmLanguage.json",
+                "embeddedLanguages": {
+                    "text.xml": "xml",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-python",
+                "scopeName": "source.python.tspx",
+                "path": "./syntaxes/tspx-python.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.python": "python",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            },
+            {
+                "language": "tspx-shellscript",
+                "scopeName": "source.shell.tspx",
+                "path": "./syntaxes/tspx-shellscript.tmLanguage.json",
+                "embeddedLanguages": {
+                    "source.shell": "shellscript",
+                    "meta.embedded.block.tsp": "tsp",
+                    "meta.template.expression.tspx": "tsp",
+                    "meta.embedded.block.tsp.tsp": "tsp",
+                    "meta.embedded.block.python.tsp": "python",
+                    "meta.embedded.block.rust.tsp": "rust",
+                    "meta.embedded.block.sql.tsp": "sql",
+                    "meta.embedded.block.ts.tsp": "typescript",
+                    "meta.embedded.block.tsx.tsp": "typescriptreact",
+                    "meta.embedded.block.js.tsp": "javascript",
+                    "meta.embedded.block.csharp.tsp": "csharp",
+                    "meta.embedded.block.cpp.tsp": "cpp",
+                    "meta.embedded.block.c.tsp": "c",
+                    "meta.embedded.block.go.tsp": "go",
+                    "meta.embedded.block.hlsl.tsp": "hlsl",
+                    "meta.embedded.block.shell.tsp": "shellscript",
+                    "meta.embedded.block.php.tsp": "php",
+                    "meta.embedded.block.ruby.tsp": "ruby",
+                    "meta.embedded.block.java.tsp": "java",
+                    "meta.embedded.block.swift.tsp": "swift",
+                    "meta.embedded.block.json.tsp": "json",
+                    "meta.embedded.block.yaml.tsp": "yaml",
+                    "meta.embedded.block.css.tsp": "css",
+                    "meta.embedded.block.html.tsp": "html",
+                    "meta.embedded.block.markdown.tsp": "markdown"
+                }
+            }
+        ],
+        "themes": [
+            {
+                "label": "TSP Material Deep Ocean",
+                "uiTheme": "vs-dark",
+                "path": "./themes/material-deep-ocean.json"
+            }
+        ],
+        "configuration": {
+            "title": "TSP",
+            "properties": {
+                "tsp.path": {
+                    "type": "string",
+                    "default": "",
+                    "scope": "machine-overridable",
+                    "markdownDescription": "Path to the `tsp` binary. Empty: look on `PATH`, then `~/.local/bin` and `~/go/bin`."
+                },
+                "tsp.browser.port": {
+                    "type": "number",
+                    "default": 0,
+                    "markdownDescription": "Port for **TSP: Open code browser**. `0` picks a free one."
+                },
+                "tsp.trace.server": {
+                    "type": "string",
+                    "enum": [
+                        "off",
+                        "messages",
+                        "verbose"
+                    ],
+                    "default": "off",
+                    "description": "Log the messages between the editor and the TSP language server to the TSP output."
+                }
+            }
+        },
+        "commands": [
+            {
+                "command": "tsp.openBrowser",
+                "title": "Open code browser",
+                "category": "TSP"
+            },
+            {
+                "command": "tsp.restartServer",
+                "title": "Restart language server",
+                "category": "TSP"
+            },
+            {
+                "command": "tsp.checkWorkspace",
+                "title": "Check workspace",
+                "category": "TSP"
+            }
+        ]
+    },
+    "scripts": {
+        "grammars": "node scripts/grammars.mjs",
+        "build": "node scripts/grammars.mjs && esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --minify --external:vscode --outfile=dist/extension.js",
+        "typecheck": "tsc --noEmit -p .",
+        "package": "npm run build && vsce package --no-dependencies -o tsp-vscode-0.0.1.vsix",
+        "test": "npm run build && node test/run.js"
+    },
+    "dependencies": {
+        "vscode-languageclient": "^9.0.1"
+    },
+    "devDependencies": {
+        "@types/mocha": "^10.0.10",
+        "@types/node": "^20.17.0",
+        "@types/vscode": "~1.82.0",
+        "@vscode/test-electron": "^2.5.2",
+        "@vscode/vsce": "^3.6.0",
+        "esbuild": "^0.25.0",
+        "mocha": "^11.1.0",
+        "typescript": "^5.8.0"
+    }
+}

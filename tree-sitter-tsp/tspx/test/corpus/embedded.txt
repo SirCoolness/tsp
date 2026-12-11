@@ -1,0 +1,14 @@
+==================
+Foreign languages within a template
+==================
+<?python x ?> text <??sql select '?>' ??>
+---
+
+(source_file
+  (embedded
+    (language)
+    (foreign_content))
+  (text)
+  (embedded
+    (language)
+    (long_content)))

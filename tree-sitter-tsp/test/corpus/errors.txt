@@ -1,0 +1,114 @@
+==================
+errors
+==================
+type ConfigError = error.NotConfigured | error.BadKey;
+function gameKey(cfg: Config): ConfigError!str {
+    let key = cfg.get("game_key") orelse return error.NotConfigured;
+    if (len(key) != 32) return Err("bad key");
+    if (key == "") panic("an empty key passed the check");
+    key
+}
+function animations(app: App): !list[Animation] {
+    let key = try gameKey(app.config);
+    fetch(key) catch |e| []
+}
+---
+
+(source_file
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (type_expression
+            (identifier))
+          (identifier))
+        (type_expression
+          (type_expression
+            (identifier))
+          (identifier)))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (type_expression
+          (identifier))
+        (type_expression
+          (identifier)))
+      (block
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (binary
+            (call
+              (member
+                (identifier)
+                (identifier))
+              (arguments
+                (string)))
+            (unary
+              (member
+                (identifier)
+                (identifier)))))
+        (if_statement
+          (tuple
+            (binary
+              (call
+                (identifier)
+                (arguments
+                  (identifier)))
+              (number)))
+          (unary
+            (call
+              (identifier)
+              (arguments
+                (string)))))
+        (if_statement
+          (tuple
+            (binary
+              (identifier)
+              (string)))
+          (call
+            (identifier)
+            (arguments
+              (string))))
+        (identifier))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (type_expression
+          (type_expression
+            (identifier))
+          (type_expression
+            (identifier))))
+      (block
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (unary
+            (call
+              (identifier)
+              (arguments
+                (member
+                  (identifier)
+                  (identifier))))))
+        (catch_expression
+          (call
+            (identifier)
+            (arguments
+              (identifier)))
+          (identifier)
+          (array))))))

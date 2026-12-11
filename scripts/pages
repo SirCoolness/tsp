@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Builds the GitHub Pages site into a folder: the landing page (docs/pages/index.html) with the README's hero, and the
+# code browser over examples/ at <out>/examples. .github/workflows/pages.yml runs this and deploys the folder.
+# Usage: scripts/pages <out>     needs Python 3.11 or later
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+out="${1:?usage: scripts/pages <out>}"
+mkdir -p "$out"
+python3 "$root/site/build.py" "$root/examples" "$out/examples"
+cp "$root/docs/pages/index.html" "$out/index.html"
+cp "$root/docs/hero.svg" "$out/hero.svg"

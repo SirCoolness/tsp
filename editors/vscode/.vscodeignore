@@ -1,0 +1,10 @@
+**
+!package.json
+!README.md
+!LICENSE*
+!dist/extension.js
+!syntaxes/**
+!themes/**
+!icons/**
+!language-configuration.json
+!template-configuration.json

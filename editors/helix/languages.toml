@@ -1,0 +1,28 @@
+[language-server.tsp]
+command = "/replace/with/verified/path/to/tsp"
+args = ["lsp"]
+
+[[language]]
+name = "tsp"
+scope = "source.tsp"
+file-types = ["tsp"]
+roots = [".git"]
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = ["tsp"]
+
+[[language]]
+name = "tspx"
+scope = "source.tspx"
+file-types = ["tspx"]
+roots = [".git"]
+block-comment-tokens = { start = "/*", end = "*/" }
+language-servers = ["tsp"]
+
+# rev pins the grammar the queries in editors/helix were written for: bump it with any change to tree-sitter-tsp
+[[grammar]]
+name = "tsp"
+source = { git = "https://github.com/SirCoolness/tsp", rev = "1667e6d8db14fdece12f7a2880092785f78b786e", subpath = "tree-sitter-tsp" }
+
+[[grammar]]
+name = "tspx"
+source = { git = "https://github.com/SirCoolness/tsp", rev = "1667e6d8db14fdece12f7a2880092785f78b786e", subpath = "tree-sitter-tsp/tspx" }

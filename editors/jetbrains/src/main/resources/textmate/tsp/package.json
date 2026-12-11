@@ -1,0 +1,15 @@
+{
+  "name": "tsp",
+  "displayName": "TSP",
+  "version": "0.0.1",
+  "contributes": {
+    "languages": [
+      { "id": "tsp", "aliases": ["TSP"], "extensions": [".tsp"], "configuration": "./language-configuration.json" },
+      { "id": "tspx", "aliases": ["TSP template"], "extensions": [".tspx"] }
+    ],
+    "grammars": [
+      { "language": "tsp", "scopeName": "source.tsp", "path": "./syntaxes/tsp.tmLanguage.json" },
+      { "language": "tspx", "scopeName": "text.tspx", "path": "./syntaxes/tsp-template.tmLanguage.json" }
+    ]
+  }
+}

@@ -1,0 +1,221 @@
+==================
+flows
+==================
+flow renderAnimation(scene: Animation, context ctx: Renderer): !Clip {
+    frames = scene.layers |> map(drawFrame(_, scene));
+    (frames, scene) |> finishClip
+}
+sequence boot {
+    "Read the command line" => CommandLine.read
+}
+function connect(dev: Device): !Session {
+    open: {
+        try dev.open();
+    }
+    goto open;
+    Session(dev)
+}
+let timeline = merge(gameEvents, replayEvents, by = e => e.at);
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (type_expression
+          (identifier)))
+      (block
+        (binary
+          (identifier)
+          (binary
+            (member
+              (identifier)
+              (identifier))
+            (call
+              (identifier)
+              (arguments
+                (call
+                  (identifier)
+                  (arguments
+                    (identifier)
+                    (identifier)))))))
+        (binary
+          (tuple
+            (identifier)
+            (identifier))
+          (identifier)))))
+  (declaration
+    (sequence_declaration
+      (identifier)
+      (string)
+      (member
+        (identifier)
+        (identifier))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (type_expression
+          (identifier)))
+      (block
+        (label
+          (identifier)
+          (block
+            (unary
+              (call
+                (member
+                  (identifier)
+                  (identifier))
+                (arguments)))))
+        (jump_statement
+          (identifier))
+        (call
+          (identifier)
+          (arguments
+            (identifier))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (identifier)
+      (arguments
+        (identifier)
+        (identifier)
+        (binary
+          (identifier)
+          (lambda
+            (identifier)
+            (member
+              (identifier)
+              (identifier))))))))
+
+==================
+Inline flow, named and positional branches
+==================
+let output = flow {
+    packed = items |> map(pack);
+    packed |> (header: count |> Header.forCount, bytes.concat,) |> send
+};
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (inline_flow
+      (block
+        (binary
+          (identifier)
+          (binary
+            (identifier)
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))
+        (binary
+          (binary
+            (identifier)
+            (tuple
+              (pipe_branch
+                (identifier)
+                (binary
+                  (identifier)
+                  (member
+                    (identifier)
+                    (identifier))))
+              (member
+                (identifier)
+                (identifier))))
+          (identifier))))))
+
+==================
+Source switch and branches
+==================
+flow intake(input) {
+  row = input |> switch { let x: A => read(x), let y: B => y };
+  kept = row |> filter(ok, rest = reject);
+  paid = kept |> if (ready) { accept } else { deferOrder };
+  paid |> if (_.total > 10) { flag }
+}
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)))
+      (block
+        (binary
+          (identifier)
+          (binary
+            (identifier)
+            (flow_switch
+              (switch_arm
+                (case_pattern
+                  (match_pattern
+                    (identifier)
+                    (type_expression
+                      (identifier))))
+                (call
+                  (identifier)
+                  (arguments
+                    (identifier))))
+              (switch_arm
+                (case_pattern
+                  (match_pattern
+                    (identifier)
+                    (type_expression
+                      (identifier))))
+                (identifier)))))
+        (binary
+          (identifier)
+          (binary
+            (identifier)
+            (call
+              (identifier)
+              (arguments
+                (identifier)
+                (binary
+                  (identifier)
+                  (identifier))))))
+        (binary
+          (identifier)
+          (binary
+            (identifier)
+            (flow_if
+              (tuple
+                (identifier))
+              (block
+                (identifier))
+              (block
+                (identifier)))))
+        (binary
+          (identifier)
+          (flow_if
+            (tuple
+              (binary
+                (member
+                  (identifier)
+                  (identifier))
+                (number)))
+            (block
+              (identifier))))))))

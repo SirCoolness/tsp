@@ -1,0 +1,17 @@
+==================
+structs
+==================
+@packed struct Flags { bit: u3; }
+---
+
+(source_file
+  (declaration
+    (attribute
+      (identifier))
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (identifier)
+          (type_expression
+            (identifier)))))))

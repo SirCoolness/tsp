@@ -1,0 +1,187 @@
+==================
+scopes
+==================
+alias Game = catalog.models.Game;
+import { log } from shared.log;
+---
+
+(source_file
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (type_expression
+            (identifier))
+          (identifier))
+        (identifier))))
+  (import_statement
+    (identifier)
+    (namespace_path
+      (identifier)
+      (identifier))))
+
+==================
+Contextual paths, ref arguments and type tests
+==================
+namespace App.Pages.Detail;
+function change(ref x: Tile) { x.set(1); }
+function sample(x: Tile) {
+    change(ref x);
+    change(x = ref x);
+    global.theme.if();
+    .return();
+    let palette = ...colors;
+    let xs = [*palette, *items];
+    typeof x is Tile;
+    x is let v: Tile;
+}
+---
+
+(source_file
+  (namespace_header
+    (namespace_path
+      (identifier)
+      (identifier)
+      (identifier)))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (block
+        (call
+          (member
+            (identifier)
+            (identifier))
+          (arguments
+            (number))))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (block
+        (call
+          (identifier)
+          (arguments
+            (ref_argument
+              (identifier))))
+        (call
+          (identifier)
+          (arguments
+            (binary
+              (identifier)
+              (ref_argument
+                (identifier)))))
+        (call
+          (member
+            (member
+              (identifier)
+              (identifier))
+            (identifier))
+          (arguments))
+        (call
+          (shorthand
+            (identifier))
+          (arguments))
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (shorthand
+            (identifier)))
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (array
+            (unary
+              (identifier))
+            (unary
+              (identifier))))
+        (is_pattern
+          (unary
+            (identifier))
+          (case_pattern
+            (identifier)))
+        (is_pattern
+          (identifier)
+          (case_pattern
+            (match_pattern
+              (identifier)
+              (type_expression
+                (identifier)))))))))
+
+==================
+Inline and optional enums, star spread and comptime reasons
+==================
+type Colors = list[.Light | .Dark];
+function badge(level: .Info | .Warn): Shade | None { return None; }
+comptime { none Generated; }
+let fields = {**defaults, size: 1};
+badge(*args, **options);
+---
+
+(source_file
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (identifier))
+        (type_expression
+          (type_expression
+            (shorthand
+              (identifier)))
+          (type_expression
+            (shorthand
+              (identifier)))))))
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (type_expression
+              (shorthand
+                (identifier)))
+            (type_expression
+              (shorthand
+                (identifier))))))
+      (type_expression
+        (type_expression
+          (identifier))
+        (type_expression))
+      (block
+        (unary
+          (literal)))))
+  (comptime_block
+    (block
+      (declaration
+        (none_declaration
+          (identifier)))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (object
+      (unary
+        (identifier))
+      (pair
+        (identifier)
+        (number))))
+  (call
+    (identifier)
+    (arguments
+      (unary
+        (identifier))
+      (unary
+        (identifier)))))

@@ -1,0 +1,58 @@
+==================
+reminder.md
+==================
+<? params attendee: Attendee, missing: list[Doc] ?>
+Dear ${attendee.name},
+<? for d in missing { ?>
+- ${d.label}, due ${d.due |> format("d MMM")}
+<? } ?>
+---
+
+(source_file
+  (tag
+    (code
+      (parameter
+        (identifier)
+        (type_expression
+          (identifier)))
+      (parameter
+        (identifier)
+        (type_expression
+          (type_expression
+            (identifier))
+          (type_expression
+            (identifier))))))
+  (text)
+  (output
+    (expression
+      (member
+        (identifier)
+        (identifier))))
+  (text)
+  (tag
+    (code
+      (for_statement
+        (names
+          (pattern
+            (identifier)))
+        (identifier)
+        (block
+          (template_gap
+            (text)
+            (output
+              (expression
+                (member
+                  (identifier)
+                  (identifier))))
+            (text)
+            (output
+              (expression
+                (binary
+                  (member
+                    (identifier)
+                    (identifier))
+                  (call
+                    (identifier)
+                    (arguments
+                      (string))))))
+            (text)))))))

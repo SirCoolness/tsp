@@ -1,0 +1,10 @@
+{
+    // Path to the tsp binary (or a tsp-lsp build). Empty: the first tsp on PATH whose --help says
+    // "Type-Safe Prototyping", then tsp-lsp on PATH.
+    "tsp_path": "",
+
+    // sublimelsp/LSP client settings. No command key: the plugin sets the command from the binary it identified as TSP's,
+    // and doesn't start the server when there is none.
+    "enabled": true,
+    "selector": "source.tsp | text.tspx",
+}

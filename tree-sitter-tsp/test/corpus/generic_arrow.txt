@@ -1,0 +1,19 @@
+==================
+generic_arrow
+==================
+let id = <T,>(x: T) => x;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (generic_lambda
+      (identifier)
+      (tuple
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (identifier))))

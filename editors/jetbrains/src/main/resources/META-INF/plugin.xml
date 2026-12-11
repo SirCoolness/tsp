@@ -1,0 +1,39 @@
+<idea-plugin>
+    <id>tsp.jetbrains</id>
+    <name>TSP</name>
+    <vendor>TSP</vendor>
+    <description><![CDATA[
+        TSP (Type-Safe Prototyping) for JetBrains IDEs: highlighting for <code>.tsp</code> and <code>.tspx</code> files
+        from the TSP TextMate grammars, and the TSP language server (<code>tsp lsp</code>) through LSP4IJ.
+        MIT licensed.
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>org.jetbrains.plugins.textmate</depends>
+    <depends>com.redhat.devtools.lsp4ij</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <textmate.bundleProvider implementation="tsp.jetbrains.TspBundleProvider"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.redhat.devtools.lsp4ij">
+        <server id="tsp" name="TSP" factoryClass="tsp.jetbrains.TspLanguageServerFactory">
+            <description><![CDATA[The TSP language server: <code>tsp lsp</code>.]]></description>
+        </server>
+        <fileNamePatternMapping patterns="*.tsp" serverId="tsp" languageId="tsp"/>
+        <fileNamePatternMapping patterns="*.tspx" serverId="tsp" languageId="tspx"/>
+    </extensions>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <notificationGroup id="TSP" displayType="BALLOON"/>
+        <applicationConfigurable parentId="language" instance="tsp.jetbrains.TspConfigurable"
+                                 id="tsp.jetbrains.settings" displayName="TSP"/>
+    </extensions>
+
+    <actions>
+        <action id="tsp.jetbrains.OpenCodeBrowser" class="tsp.jetbrains.OpenCodeBrowserAction"
+                text="TSP: Open Code Browser" description="Serve the project with tsp site serve and open it in the browser">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

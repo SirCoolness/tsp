@@ -1,0 +1,85 @@
+==================
+pattern
+==================
+function price(x: Item): int => switch x { let c: Sprite when c.points > 0 => 1, _ => 0 };
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (identifier))
+      (switch_expression
+        (identifier)
+        (switch_arm
+          (case_pattern
+            (match_pattern
+              (identifier)
+              (type_expression
+                (identifier))))
+          (guard
+            (binary
+              (member
+                (identifier)
+                (identifier))
+              (number)))
+          (number))
+        (switch_arm
+          (case_pattern
+            (identifier))
+          (number))))))
+
+==================
+Enum alternatives in comparisons and switch arms
+==================
+function check(e: E) { if (e is .A | .B) { all(xs); } switch e { .A | .B => any(xs) } }
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (block
+        (if_statement
+          (tuple
+            (is_pattern
+              (identifier)
+              (case_pattern
+                (alternative_pattern
+                  (case_pattern
+                    (shorthand
+                      (identifier)))
+                  (case_pattern
+                    (shorthand
+                      (identifier)))))))
+          (block
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))
+        (switch_expression
+          (identifier)
+          (switch_arm
+            (case_pattern
+              (alternative_pattern
+                (case_pattern
+                  (shorthand
+                    (identifier)))
+                (case_pattern
+                  (shorthand
+                    (identifier)))))
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))))))

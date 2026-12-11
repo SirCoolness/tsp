@@ -1,0 +1,16 @@
+==================
+long_fence
+==================
+let sql: str = <??sql select '?>' ??>;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (embedded
+      (language)
+      (content))))

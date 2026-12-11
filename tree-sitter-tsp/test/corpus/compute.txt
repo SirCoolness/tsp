@@ -1,0 +1,45 @@
+==================
+Compute shader bindings and workgroup constants
+==================
+@shader module Blur<comptime RADIUS: u32 = 4> {
+    @binding(1) storage dst: texture2d<vec4> write;
+    workgroup let row: [vec4; 64 + 2 * RADIUS];
+}
+---
+
+(source_file
+  (declaration
+    (attribute
+      (identifier))
+    (aggregate
+      (identifier)
+      (generics
+        (identifier)
+        (type_expression
+          (identifier))
+        (number))
+      (members
+        (property
+          (attribute
+            (identifier)
+            (arguments
+              (number)))
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier))
+            (type_arguments
+              (type_expression
+                (identifier)))))
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (type_expression
+            (type_expression
+              (identifier))
+            (binary
+              (number)
+              (binary
+                (number)
+                (identifier)))))))))

@@ -1,0 +1,251 @@
+==================
+metaprogramming
+==================
+@attribute record audit(level: AuditLevel = .basic);
+let audits = reflect<Game>().attrs(@audit);
+let sig = reflect(price).params;
+type PriceArgs = Parameters<typeof price>;
+let mem = engines["memory"].T();
+@sample @register("fake")
+class FakeEngine extends StatsEngine { rowsPerSecond(): u32 => 1000; }
+@discover("plugins/*.tsp")
+let checks = registry<Check>;
+@order(-10)
+comptime function prefixed<T>(prefix: str): type {
+    Type.record([Field(`${prefix}${f.name}`, Type.optional(f.type)) for f in reflect<T>().fields])
+}
+@around(Checkout.submit)
+function audit(original: methodof Checkout.submit, self: Checkout, cart: Cart): !Receipt {
+    let receipt = try original(cart);
+    receipt
+}
+type CheckName = methodof Checks matching "check*";
+let matching = [c for c in checks if c.ok];
+@export(.graphql)
+record GameView(id: GameId, step: Step);
+---
+
+(source_file
+  (declaration
+    (attribute
+      (identifier))
+    (aggregate
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))
+          (shorthand
+            (identifier))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (member
+        (call
+          (specialize
+            (identifier)
+            (type_arguments
+              (type_expression
+                (identifier))))
+          (arguments))
+        (identifier))
+      (arguments
+        (attribute
+          (identifier)))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (member
+      (call
+        (identifier)
+        (arguments
+          (identifier)))
+      (identifier)))
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (identifier))
+        (type_arguments
+          (type_expression
+            (type_expression
+              (identifier)))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (call
+      (member
+        (subscript
+          (identifier)
+          (string))
+        (identifier))
+      (arguments)))
+  (declaration
+    (attribute
+      (identifier))
+    (attribute
+      (identifier)
+      (arguments
+        (string)))
+    (aggregate
+      (identifier)
+      (type_expression
+        (identifier))
+      (members
+        (method
+          (identifier)
+          (parameters)
+          (type_expression
+            (identifier))
+          (number)))))
+  (binding
+    (attribute
+      (identifier)
+      (arguments
+        (string)))
+    (names
+      (pattern
+        (identifier)))
+    (specialize
+      (identifier)
+      (type_arguments
+        (type_expression
+          (identifier)))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (unary
+          (number))))
+    (function_declaration
+      (identifier)
+      (generics
+        (identifier))
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (identifier))
+      (block
+        (call
+          (member
+            (identifier)
+            (identifier))
+          (arguments
+            (array
+              (call
+                (identifier)
+                (arguments
+                  (template
+                    (identifier)
+                    (member
+                      (identifier)
+                      (identifier)))
+                  (call
+                    (member
+                      (identifier)
+                      (identifier))
+                    (arguments
+                      (member
+                        (identifier)
+                        (identifier))))))
+              (comprehension
+                (names
+                  (pattern
+                    (identifier)))
+                (member
+                  (call
+                    (specialize
+                      (identifier)
+                      (type_arguments
+                        (type_expression
+                          (identifier))))
+                    (arguments))
+                  (identifier)))))))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (member
+          (identifier)
+          (identifier))))
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (type_expression
+              (type_expression
+                (identifier))
+              (identifier))))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (type_expression
+          (identifier)))
+      (block
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (unary
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))
+        (identifier))))
+  (declaration
+    (alias_declaration
+      (identifier)
+      (type_expression
+        (type_expression
+          (type_expression
+            (identifier)))
+        (type_expression
+          (string)))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (array
+      (identifier)
+      (comprehension
+        (names
+          (pattern
+            (identifier)))
+        (identifier)
+        (member
+          (identifier)
+          (identifier)))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (shorthand
+          (identifier))))
+    (aggregate
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))))))

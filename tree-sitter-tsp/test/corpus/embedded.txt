@@ -1,0 +1,44 @@
+==================
+embedded
+==================
+function score(rows: list[Row]): float <?python
+    import numpy as np
+    return float(np.percentile([r.points for r in rows], 90))
+?>
+let p90: float = <?python np.percentile(scores, 90) ?>;
+let q = sql`select * from games where id = ${id}`;
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier))
+            (type_expression
+              (identifier)))))
+      (type_expression
+        (identifier))
+      (embedded
+        (language)
+        (content))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (type_expression
+      (identifier))
+    (embedded
+      (language)
+      (content)))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (identifier)
+    (template
+      (identifier))))

@@ -1,0 +1,4 @@
+#!/bin/sh
+# A tsp that never answers --help and ignores SIGTERM: the probe gives up at 3 s and kills it.
+trap '' TERM
+sleep 30

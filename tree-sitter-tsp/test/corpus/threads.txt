@@ -1,0 +1,26 @@
+==================
+threads
+==================
+async function f() { let lock = await m.lock(); spawn task(); }
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters)
+      (block
+        (binding
+          (names
+            (pattern
+              (identifier)))
+          (unary
+            (call
+              (member
+                (identifier)
+                (identifier))
+              (arguments))))
+        (unary
+          (call
+            (identifier)
+            (arguments)))))))

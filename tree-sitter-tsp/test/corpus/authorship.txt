@@ -1,0 +1,74 @@
+==================
+authorship
+==================
+@user interface Classifier {
+    label(c: Sprite): Tagged;
+}
+@agent("claude-opus-5-5", 2026-12-11)
+class GameClassifier implements Classifier {
+    label(c: Sprite): Tagged {
+        @user {
+            if (c.costume in rareSkins) return Tagged(c, "RARE");
+        }
+        classify(c)
+    }
+}
+---
+
+(source_file
+  (declaration
+    (attribute
+      (identifier))
+    (aggregate
+      (identifier)
+      (members
+        (method
+          (identifier)
+          (parameters
+            (parameter
+              (identifier)
+              (type_expression
+                (identifier))))
+          (type_expression
+            (identifier))))))
+  (declaration
+    (attribute
+      (identifier)
+      (arguments
+        (string)
+        (number)))
+    (aggregate
+      (identifier)
+      (type_expression
+        (identifier))
+      (members
+        (method
+          (identifier)
+          (parameters
+            (parameter
+              (identifier)
+              (type_expression
+                (identifier))))
+          (type_expression
+            (identifier))
+          (block
+            (attribute
+              (identifier))
+            (block
+              (if_statement
+                (tuple
+                  (binary
+                    (member
+                      (identifier)
+                      (identifier))
+                    (identifier)))
+                (unary
+                  (call
+                    (identifier)
+                    (arguments
+                      (identifier)
+                      (string))))))
+            (call
+              (identifier)
+              (arguments
+                (identifier)))))))))

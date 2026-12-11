@@ -1,0 +1,5 @@
+<? template invoiceEmail(customer: Customer, due: date) ?>
+   ^ keyword
+            ^ function
+Dear ${customer.name}, your invoice is due ${due}.
+     ^ punctuation

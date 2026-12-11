@@ -1,0 +1,80 @@
+==================
+traits
+==================
+trait Audited {
+    changes: list[Change] = [];
+    abstract auditKey(): str;
+    init {
+        this.changes.append(Change.created(this.auditKey()));
+    }
+}
+class Game(public id: GameId) uses Audited {
+    auditKey(): str => `game:${this.id}`;
+}
+let audited = x is Audited;
+---
+
+(source_file
+  (declaration
+    (aggregate
+      (identifier)
+      (members
+        (property
+          (identifier)
+          (type_expression
+            (type_expression
+              (identifier))
+            (type_expression
+              (identifier)))
+          (array))
+        (method
+          (identifier)
+          (parameters)
+          (type_expression
+            (identifier)))
+        (block
+          (call
+            (member
+              (member
+                (identifier)
+                (identifier))
+              (identifier))
+            (arguments
+              (call
+                (member
+                  (identifier)
+                  (identifier))
+                (arguments
+                  (call
+                    (member
+                      (identifier)
+                      (identifier))
+                    (arguments))))))))))
+  (declaration
+    (aggregate
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (identifier))
+      (members
+        (method
+          (identifier)
+          (parameters)
+          (type_expression
+            (identifier))
+          (template
+            (member
+              (identifier)
+              (identifier)))))))
+  (binding
+    (names
+      (pattern
+        (identifier)))
+    (is_pattern
+      (identifier)
+      (case_pattern
+        (identifier)))))

@@ -1,0 +1,10 @@
+<? params customer: Customer, waiting: list[Item] ?>
+<- tag
+   ^ keyword
+Dear ${customer.name},
+     ^ punctuation
+<? for i in waiting { ?>
+   ^ keyword
+- ${i.name}, due ${i.due |> format("d MMM")}
+                         ^ operator
+<? } ?>

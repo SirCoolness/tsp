@@ -1,0 +1,2 @@
+<? params cls: str, name: str ?>
+<p class="${cls}">Hello, ${name}</p>

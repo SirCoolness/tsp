@@ -1,0 +1,23 @@
+==================
+keyword_arguments
+==================
+function run(*, mode: str, **opts: Options): void { ??? }
+---
+
+(source_file
+  (declaration
+    (function_declaration
+      (identifier)
+      (parameters
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier)))
+        (parameter
+          (identifier)
+          (type_expression
+            (identifier))))
+      (type_expression
+        (identifier))
+      (block
+        (hole)))))

@@ -1,0 +1,14 @@
+==================
+unpacking
+==================
+let { id, name } = row;
+---
+
+(source_file
+  (binding
+    (names
+      (pattern
+        (identifier))
+      (pattern
+        (identifier)))
+    (identifier)))
