@@ -9,12 +9,12 @@ repository = "https://github.com/SirCoolness/tsp"
 # Both grammars live in this repo. Bump `rev` when tree-sitter-tsp changes on main.
 [grammars.tsp]
 repository = "https://github.com/SirCoolness/tsp"
-rev = "1667e6d8db14fdece12f7a2880092785f78b786e"
+rev = "cf801e520317bb05b9eb963ccd00b15317ea2926"
 path = "tree-sitter-tsp"
 
 [grammars.tspx]
 repository = "https://github.com/SirCoolness/tsp"
-rev = "1667e6d8db14fdece12f7a2880092785f78b786e"
+rev = "cf801e520317bb05b9eb963ccd00b15317ea2926"
 path = "tree-sitter-tsp/tspx"
 
 [language_servers.tsp]
