@@ -15,6 +15,7 @@ The [`media-transcoder`](https://github.dev/SirCoolness/tsp/blob/main/examples/t
 - To be read by people first, and interpreted by agents
 - Define logic quickly at a high level
 - Read less code
+- See built-in, non-sloppy diagrams of your code
 - One language to define everything
 - Explain your data-structures and algorithms to your boss
 - Skills to make the most use of this language
