@@ -10,13 +10,18 @@ An agent writes a design in TSP for you to read, then re-implements it in the la
 
 The [`media-transcoder`](https://github.dev/SirCoolness/tsp/blob/main/examples/translations/media-transcoder/original/transcoder/tasks.py) example from [examples/translations](https://github.dev/SirCoolness/tsp/tree/main/examples/translations). Its 132 statements of Python are 68 statements of TSP.
 
-## Reading an agent's code
-An agent writes code faster than you can read it. TSP is the part you read.
-- you see the whole system before any of it is built, and you change the design there
-- you know which parts you decided and which parts the agent guessed
-- you see where the design stops. A part that isn't designed yet is a hole, not a guess
-- you can show the high level to other people as a diagram
-- you read less. The ten translations have 1.2 to 3.9 times fewer statements than their originals
+## Why TSP
+- The First Agentic Focused Programming Language
+- To be read by people first, and interpreted by agents
+- Define logic quickly at a high level
+- Read less code
+- One language to define everything
+- Explain your data-structures and algorithms to your boss
+- Skills to make the most use of this language
+- Unslop your codebase data structures
+- Compile your code in any language
+
+The ten translations have 1.2 to 3.9 times fewer statements than their originals.
 
 ## Features
 - flows, drawn as graphs
