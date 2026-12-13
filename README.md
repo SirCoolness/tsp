@@ -2,10 +2,6 @@
 TSP is the Type-Safe Prototyping language. Understand your agent's code.
 An agent writes a design in TSP for you to read, then re-implements it in the language that ships.
 
-> **WARNING:** TSP is at version `0.0.1`. It is _super_ unstable and it changes constantly.
->
-> Nothing runs TSP code yet. Use it at your own risk.
-
 ![Python code beside the same design in TSP and its flow graph](./docs/hero.svg)
 
 The [`media-transcoder`](https://github.dev/SirCoolness/tsp/blob/main/examples/translations/media-transcoder/original/transcoder/tasks.py) example from [examples/translations](https://github.dev/SirCoolness/tsp/tree/main/examples/translations). Its 132 statements of Python are 68 statements of TSP.
@@ -119,7 +115,7 @@ Version `0.0.1` has:
 | type checker | ❌ |
 | running TSP code | ❌ |
 
-** Hover, go to definition, references, rename, symbols, parameter-name hints, syntax errors, unresolved names and open holes. It does not check types yet.
+** Hover, go to definition, references, rename, symbols, parameter-name hints, syntax errors, unresolved names and open holes.
 
 ## Related
 - [The spec](./docs/spec.md)
